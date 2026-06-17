@@ -1,0 +1,47 @@
+{
+  "version": "0.1",
+  "title": "Bow Score Maze",
+  "direction": "TD",
+  "nodes": [
+    { "id": "start", "role": "start", "label": "시작" },
+    { "id": "prepare_score", "role": "prepare", "label": "악보 미로, 음표 배열,\n전구 배열 초기화" },
+    { "id": "pull_string", "role": "input", "label": "활시위 당기기" },
+    { "id": "calculate_energy", "role": "process", "label": "당긴 거리로\nstored_potential 계산" },
+    { "id": "release_string", "role": "input", "label": "손 놓기" },
+    { "id": "move_orb", "role": "process", "label": "에너지 입자를 다음\n악보 노드로 이동" },
+    { "id": "hit_note", "role": "decision", "label": "다음 음표 노드에\n도달했는가?" },
+    { "id": "play_note", "role": "output", "label": "해당 음 재생\n전구 점등" },
+    { "id": "spend_energy", "role": "process", "label": "remaining_potential 감소\nprogress_position 증가" },
+    { "id": "finished_score", "role": "decision", "label": "마지막 노드까지\n도달했는가?" },
+    { "id": "has_energy", "role": "decision", "label": "남은 작동 가능량이\n충분한가?" },
+    { "id": "complete", "role": "end", "label": "완성\n트리 점등 완료" },
+    { "id": "incomplete", "role": "end", "label": "미완성 종료" }
+  ],
+  "edges": [
+    { "from": "start", "to": "prepare_score" },
+    { "from": "prepare_score", "to": "pull_string" },
+    { "from": "pull_string", "to": "calculate_energy" },
+    { "from": "calculate_energy", "to": "release_string" },
+    { "from": "release_string", "to": "move_orb" },
+    { "from": "move_orb", "to": "hit_note" },
+    { "from": "hit_note", "to": "play_note", "label": "예" },
+    { "from": "hit_note", "to": "spend_energy", "label": "아니오" },
+    { "from": "play_note", "to": "spend_energy" },
+    { "from": "spend_energy", "to": "finished_score" },
+    { "from": "finished_score", "to": "complete", "label": "예" },
+    { "from": "finished_score", "to": "has_energy", "label": "아니오" },
+    { "from": "has_energy", "to": "move_orb", "label": "예" },
+    { "from": "has_energy", "to": "incomplete", "label": "아니오" }
+  ],
+  "groups": [
+    {
+      "id": "unfold_loop",
+      "kind": "loop",
+      "label": "반복",
+      "condition": "전개 중이고 remaining_potential > 0",
+      "nodes": ["move_orb", "hit_note", "play_note", "spend_energy", "finished_score", "has_energy"],
+      "entry": "move_orb",
+      "exit": "has_energy"
+    }
+  ]
+}
