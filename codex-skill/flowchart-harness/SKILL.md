@@ -10,7 +10,7 @@ Use this skill to prevent direct Mermaid authoring for algorithm flowcharts. Mer
 ## Required Workflow
 
 1. Create or edit a `.flow.json` FlowchartSpec first.
-2. Use standard symbols: `terminal`, `preparation`, `input-output`, `process`, `decision`, and supported standard extensions.
+2. Use the supported standard-symbol profile: `terminal`, `preparation`, `input-output`, `process`, `decision`, `predefined-process`, and `connector`.
 3. Do not write Mermaid directly.
 4. Validate the spec with `flowchart-harness validate <file.flow.json>`.
 5. If validation fails, repair the FlowchartSpec and validate again.
@@ -48,6 +48,7 @@ npx flowchart-harness render path/to/chart.flow.json
 - Use `preparation` for initialization, predefined arrays, constants, and setup.
 - Use `input-output` with `io: "input"` for user/system input.
 - Use `input-output` with `io: "output"` for visible, audible, textual, haptic, or data output.
+- Always set `io` on `input-output` nodes.
 - Use `process` for calculations, state mutation, movement, assignment, and execution.
 - Use `decision` for if/else branching.
 - Label every outgoing edge from a `decision`.

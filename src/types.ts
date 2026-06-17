@@ -6,12 +6,6 @@ export const FLOW_SYMBOL_KINDS = [
   "decision",
   "predefined-process",
   "connector",
-  "off-page-connector",
-  "document",
-  "manual-input",
-  "manual-operation",
-  "data-storage",
-  "annotation",
 ] as const;
 
 export type FlowSymbolKind = (typeof FLOW_SYMBOL_KINDS)[number];

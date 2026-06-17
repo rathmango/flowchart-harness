@@ -16,9 +16,9 @@ ISO 5807 defines symbols for information-processing documentation and gives conv
 
 FIPS PUB 24 / ANSI X3.5 is kept as a historical reference because it documents the same information-processing flowchart symbol tradition in an openly available public document.
 
-## Adopted Standard Symbols
+## Adopted Standard-Symbol Profile
 
-The node symbols in `FlowchartSpec` intentionally use standard symbol names rather than project-specific names:
+The node symbols in `FlowchartSpec` intentionally use standard symbol names rather than project-specific names. Version 0.1 adopts a focused algorithm-flowchart subset that the renderer can map accurately:
 
 | Harness symbol | Standard basis |
 |---|---|
@@ -29,13 +29,9 @@ The node symbols in `FlowchartSpec` intentionally use standard symbol names rath
 | `decision` | Decision / branching symbol |
 | `predefined-process` | Predefined process / subroutine symbol |
 | `connector` | On-page connector |
-| `off-page-connector` | Off-page connector |
-| `document` | Document symbol |
-| `manual-input` | Manual input symbol |
-| `manual-operation` | Manual operation symbol |
-| `data-storage` | Stored data / storage symbol |
-| `annotation` | Comment / annotation |
 | Edges | Flowline / direction of control |
+
+Other ISO-style symbols, such as document, storage, manual input, manual operation, and annotation, are intentionally left out of the 0.1 runtime profile until they have exact renderer mappings and validation rules.
 
 ## Adopted From Mermaid
 

@@ -8,7 +8,7 @@ When an LLM is asked to generate a flowchart for this project, it must follow th
 2. Assign exactly one standard `symbol` to every node.
 3. Use `terminal` with `terminal: "start"` or `terminal: "end"` for beginning and ending points.
 4. Use `preparation` for constants, variables, arrays, predefined patterns, and initial state.
-5. Use `input-output` with `io: "input"` or `io: "output"` for input/output.
+5. Use `input-output` with `io: "input"`, `io: "output"`, or `io: "input-output"` for input/output.
 6. Use `process` for calculations and state changes.
 7. Use `decision` for every if/else branch.
 8. Label every outgoing decision edge.
@@ -28,8 +28,9 @@ When an LLM is asked to generate a flowchart for this project, it must follow th
 
 ```text
 Create a FlowchartSpec JSON, not Mermaid.
-Use standard symbols: terminal, preparation, input-output, process, decision.
+Use standard symbols: terminal, preparation, input-output, process, decision, predefined-process, connector.
 Every decision must have labeled outgoing edges.
+Every input-output node must set io.
 Use groups for repeated sections.
 The output must validate with flowchart-harness.
 ```

@@ -56,13 +56,7 @@
             "process",
             "decision",
             "predefined-process",
-            "connector",
-            "off-page-connector",
-            "document",
-            "manual-input",
-            "manual-operation",
-            "data-storage",
-            "annotation"
+            "connector"
           ]
         },
         "label": {
@@ -95,6 +89,7 @@
             "properties": { "symbol": { "const": "input-output" } },
             "required": ["symbol"]
           },
+          "then": { "required": ["io"] },
           "else": { "not": { "required": ["io"] } }
         }
       ]

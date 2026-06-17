@@ -11,6 +11,10 @@ import {
 
 const VALID_ID_PATTERN = /^[A-Za-z][A-Za-z0-9_-]*$/;
 const KNOWN_SYMBOLS = new Set<string>(FLOW_SYMBOL_KINDS);
+const SPEC_FIELDS = new Set(["version", "title", "direction", "nodes", "edges", "groups"]);
+const NODE_FIELDS = new Set(["id", "symbol", "label", "terminal", "io", "description"]);
+const EDGE_FIELDS = new Set(["from", "to", "label"]);
+const GROUP_FIELDS = new Set(["id", "kind", "label", "condition", "nodes", "entry", "exit"]);
 
 const YES_LABELS = new Set(["yes", "y", "true", "t", "예", "네"]);
 const NO_LABELS = new Set(["no", "n", "false", "f", "아니오", "아니요"]);
@@ -27,6 +31,8 @@ export function validateFlowchart(spec: unknown, options: ValidationOptions = {}
     issue("error", "spec.invalid", "FlowchartSpec must be an object.");
     return result(issues);
   }
+
+  validateKnownFields(spec, SPEC_FIELDS, "spec.additional_property", "", issue);
 
   if (spec.version !== "0.1") {
     issue("error", "spec.version", 'version must be "0.1".', "version");
@@ -50,6 +56,10 @@ export function validateFlowchart(spec: unknown, options: ValidationOptions = {}
     return result(issues);
   }
 
+  if (spec.groups !== undefined && !Array.isArray(spec.groups)) {
+    issue("error", "groups.invalid", "groups must be an array when present.", "groups");
+  }
+
   const nodes = spec.nodes as FlowNode[];
   const edges = spec.edges as FlowEdge[];
   const groups = Array.isArray(spec.groups) ? (spec.groups as FlowGroup[]) : [];
@@ -63,6 +73,8 @@ export function validateFlowchart(spec: unknown, options: ValidationOptions = {}
       issue("error", "node.invalid", "node must be an object.", path);
       return;
     }
+
+    validateKnownFields(node, NODE_FIELDS, "node.additional_property", path, issue);
 
     if (!isNonEmptyString(node.id)) {
       issue("error", "node.id", "node id must be a non-empty string.", `${path}.id`);
@@ -88,8 +100,12 @@ export function validateFlowchart(spec: unknown, options: ValidationOptions = {}
       issue("error", "node.terminal_extra", "terminal may only be set on terminal symbols.", `${path}.terminal`);
     }
 
+    if (node.symbol === "input-output" && node.io === undefined) {
+      issue("error", "node.io", 'input-output nodes must set io to "input", "output", or "input-output".', `${path}.io`);
+    }
+
     if (node.symbol === "input-output" && node.io !== undefined && !["input", "output", "input-output"].includes(String(node.io))) {
-      issue("error", "node.io", 'io must be "input", "output", or "input-output" when present.', `${path}.io`);
+      issue("error", "node.io", 'io must be "input", "output", or "input-output".', `${path}.io`);
     }
 
     if (node.symbol !== "input-output" && node.io !== undefined) {
@@ -107,6 +123,8 @@ export function validateFlowchart(spec: unknown, options: ValidationOptions = {}
       issue("error", "edge.invalid", "edge must be an object.", path);
       return;
     }
+
+    validateKnownFields(edge, EDGE_FIELDS, "edge.additional_property", path, issue);
 
     if (!isNonEmptyString(edge.from) || !nodeById.has(edge.from)) {
       issue("error", "edge.from", `edge from "${String(edge.from)}" does not reference a node.`, `${path}.from`);
@@ -207,6 +225,8 @@ function validateGroups(
       return;
     }
 
+    validateKnownFields(group, GROUP_FIELDS, "group.additional_property", path, issue);
+
     if (!isNonEmptyString(group.id)) {
       issue("error", "group.id", "group id must be a non-empty string.", `${path}.id`);
     } else if (!VALID_ID_PATTERN.test(group.id)) {
@@ -232,11 +252,22 @@ function validateGroups(
     if (!Array.isArray(group.nodes) || group.nodes.length === 0) {
       issue("error", "group.nodes", "loop group must contain at least one node id.", `${path}.nodes`);
     } else {
+      const groupNodeIds = new Set<string>();
       group.nodes.forEach((nodeId, nodeIndex) => {
         if (!isNonEmptyString(nodeId) || !nodeById.has(nodeId)) {
           issue("error", "group.node_ref", `group node "${String(nodeId)}" does not reference a node.`, `${path}.nodes[${nodeIndex}]`);
+        } else if (groupNodeIds.has(nodeId)) {
+          issue("error", "group.duplicate_node", `group node "${nodeId}" is listed more than once.`, `${path}.nodes[${nodeIndex}]`);
+        } else {
+          groupNodeIds.add(nodeId);
         }
       });
+
+      for (const field of ["entry", "exit"] as const) {
+        if (isNonEmptyString(group[field]) && !groupNodeIds.has(group[field])) {
+          issue("error", `group.${field}_outside`, `group ${field} must be one of the group nodes.`, `${path}.${field}`);
+        }
+      }
     }
 
     for (const field of ["entry", "exit"] as const) {
@@ -245,6 +276,21 @@ function validateGroups(
       }
     }
   });
+}
+
+function validateKnownFields(
+  record: Record<string, unknown>,
+  allowedFields: Set<string>,
+  code: string,
+  path: string,
+  issue: (severity: ValidationIssue["severity"], code: string, message: string, path?: string) => void,
+) {
+  for (const key of Object.keys(record)) {
+    if (!allowedFields.has(key)) {
+      const fieldPath = path ? `${path}.${key}` : key;
+      issue("error", code, `unknown property "${key}" is not allowed.`, fieldPath);
+    }
+  }
 }
 
 function validateReachability(

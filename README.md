@@ -2,7 +2,7 @@
 
 A semantic harness for LLM-generated algorithm flowcharts.
 
-Flowchart Harness keeps Mermaid as the renderer, but prevents the model from writing Mermaid directly. The model must produce a structured `FlowchartSpec` first. The harness validates standard flowchart symbols such as terminal, preparation, input-output, process, decision, connector, document, and storage, then renders Mermaid.
+Flowchart Harness keeps Mermaid as the renderer, but prevents the model from writing Mermaid directly. The model must produce a structured `FlowchartSpec` first. The harness validates a core standard-symbol profile for algorithm flowcharts, then renders Mermaid.
 
 ## Why
 
@@ -16,7 +16,7 @@ Mermaid is output. `FlowchartSpec` is the source of truth.
 
 ## Design Basis
 
-This project does not invent flowchart symbols. The default profile is based on ISO 5807-style information-processing flowchart symbols: terminal, preparation, input/output, process, decision, predefined process, connector, document, storage, annotation, and flowline. The new part is the LLM-facing validation harness on top.
+This project does not invent flowchart symbols. The default profile is based on an ISO 5807-style information-processing flowchart subset: terminal, preparation, input/output, process, decision, predefined process, connector, and flowline. The new part is the LLM-facing validation harness on top.
 
 See [docs/references.md](docs/references.md) for the reference basis and what is new in this project.
 
@@ -90,6 +90,7 @@ For Codex integration details, see [docs/codex.md](docs/codex.md). For downstrea
 | `process` | Calculation or state change | Rectangle |
 | `decision` | If/else branch | Diamond |
 | `predefined-process` | Subroutine or named process | Double-sided process |
+| `connector` | On-page continuation point | Circle |
 
 Loop regions are represented with harness-level `groups`; they are not treated as a separate flowchart symbol.
 

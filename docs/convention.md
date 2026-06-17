@@ -22,12 +22,14 @@ The author does not write Mermaid directly. The author writes `FlowchartSpec` JS
 - A spec must have at least one `terminal` node with `terminal: "end"`.
 - Start terminals must not have incoming edges.
 - End terminals must not have outgoing edges.
+- Every `input-output` node must set `io` to `input`, `output`, or `input-output`.
 - A `decision` node must have at least two outgoing edges.
 - Every outgoing edge from a `decision` node must have a label.
 - A `decision` should use complementary labels such as `yes/no`, `true/false`, or `예/아니오`.
 - Every edge endpoint must reference an existing node.
 - Every node must be reachable from a start node.
 - A loop group must declare `kind: "loop"`, a condition, and at least one node.
+- If a loop group declares `entry` or `exit`, that node must be inside the group.
 
 ## Design Intent
 
