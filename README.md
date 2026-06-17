@@ -42,6 +42,16 @@ node dist/cli.js validate examples/bow-score-maze.flow.json
 node dist/cli.js render examples/bow-score-maze.flow.json
 ```
 
+## Agent Harness
+
+This package is the deterministic engine. The agent-facing harness lives in:
+
+```text
+codex-skill/flowchart-harness/
+```
+
+For Codex integration details, see [docs/codex.md](docs/codex.md). For downstream `AGENTS.md` policy, see [docs/agents-template.md](docs/agents-template.md). For CI usage, see [docs/ci.md](docs/ci.md).
+
 ## FlowchartSpec
 
 ```json

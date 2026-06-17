@@ -1,0 +1,4 @@
+interface:
+  display_name: "Flowchart Harness"
+  short_description: "Validate flowcharts before Mermaid rendering"
+  default_prompt: "Use $flowchart-harness to create a validated algorithm flowchart."
