@@ -1,5 +1,5 @@
 import {
-  FLOW_NODE_ROLES,
+  FLOW_SYMBOL_KINDS,
   FlowEdge,
   FlowGroup,
   FlowNode,
@@ -10,7 +10,7 @@ import {
 } from "./types.js";
 
 const VALID_ID_PATTERN = /^[A-Za-z][A-Za-z0-9_-]*$/;
-const KNOWN_ROLES = new Set<string>(FLOW_NODE_ROLES);
+const KNOWN_SYMBOLS = new Set<string>(FLOW_SYMBOL_KINDS);
 
 const YES_LABELS = new Set(["yes", "y", "true", "t", "예", "네"]);
 const NO_LABELS = new Set(["no", "n", "false", "f", "아니오", "아니요"]);
@@ -76,8 +76,24 @@ export function validateFlowchart(spec: unknown, options: ValidationOptions = {}
       outgoing.set(node.id, []);
     }
 
-    if (!isNonEmptyString(node.role) || !KNOWN_ROLES.has(node.role)) {
-      issue("error", "node.role", `node role must be one of: ${FLOW_NODE_ROLES.join(", ")}.`, `${path}.role`);
+    if (!isNonEmptyString(node.symbol) || !KNOWN_SYMBOLS.has(node.symbol)) {
+      issue("error", "node.symbol", `node symbol must be one of: ${FLOW_SYMBOL_KINDS.join(", ")}.`, `${path}.symbol`);
+    }
+
+    if (node.symbol === "terminal" && node.terminal !== "start" && node.terminal !== "end") {
+      issue("error", "node.terminal", 'terminal nodes must set terminal to "start" or "end".', `${path}.terminal`);
+    }
+
+    if (node.symbol !== "terminal" && node.terminal !== undefined) {
+      issue("error", "node.terminal_extra", "terminal may only be set on terminal symbols.", `${path}.terminal`);
+    }
+
+    if (node.symbol === "input-output" && node.io !== undefined && !["input", "output", "input-output"].includes(String(node.io))) {
+      issue("error", "node.io", 'io must be "input", "output", or "input-output" when present.', `${path}.io`);
+    }
+
+    if (node.symbol !== "input-output" && node.io !== undefined) {
+      issue("error", "node.io_extra", "io may only be set on input-output symbols.", `${path}.io`);
     }
 
     if (!isNonEmptyString(node.label)) {
@@ -110,8 +126,8 @@ export function validateFlowchart(spec: unknown, options: ValidationOptions = {}
     }
   });
 
-  const startNodes = nodes.filter((node) => node.role === "start");
-  const endNodes = nodes.filter((node) => node.role === "end");
+  const startNodes = nodes.filter((node) => node.symbol === "terminal" && node.terminal === "start");
+  const endNodes = nodes.filter((node) => node.symbol === "terminal" && node.terminal === "end");
 
   if (startNodes.length === 0) {
     issue("error", "graph.start_missing", "graph must contain at least one start node.");
@@ -125,19 +141,19 @@ export function validateFlowchart(spec: unknown, options: ValidationOptions = {}
     const inEdges = incoming.get(node.id) ?? [];
     const outEdges = outgoing.get(node.id) ?? [];
 
-    if (node.role === "start" && inEdges.length > 0) {
-      issue("error", "start.incoming", `start node "${node.id}" must not have incoming edges.`);
+    if (node.symbol === "terminal" && node.terminal === "start" && inEdges.length > 0) {
+      issue("error", "terminal.start_incoming", `start terminal "${node.id}" must not have incoming edges.`);
     }
 
-    if (node.role === "end" && outEdges.length > 0) {
-      issue("error", "end.outgoing", `end node "${node.id}" must not have outgoing edges.`);
+    if (node.symbol === "terminal" && node.terminal === "end" && outEdges.length > 0) {
+      issue("error", "terminal.end_outgoing", `end terminal "${node.id}" must not have outgoing edges.`);
     }
 
-    if (node.role === "decision") {
+    if (node.symbol === "decision") {
       validateDecision(node, outEdges, issue, strict);
     }
 
-    if (node.role !== "start" && node.role !== "end" && inEdges.length === 0 && outEdges.length === 0) {
+    if (!(node.symbol === "terminal" && (node.terminal === "start" || node.terminal === "end")) && inEdges.length === 0 && outEdges.length === 0) {
       issue("error", "node.isolated", `node "${node.id}" is isolated.`);
     }
   }

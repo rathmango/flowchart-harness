@@ -1,22 +1,31 @@
-export const FLOW_NODE_ROLES = [
-  "start",
-  "end",
-  "prepare",
-  "input",
-  "output",
+export const FLOW_SYMBOL_KINDS = [
+  "terminal",
+  "preparation",
+  "input-output",
   "process",
   "decision",
-  "loop",
+  "predefined-process",
+  "connector",
+  "off-page-connector",
+  "document",
+  "manual-input",
+  "manual-operation",
+  "data-storage",
+  "annotation",
 ] as const;
 
-export type FlowNodeRole = (typeof FLOW_NODE_ROLES)[number];
+export type FlowSymbolKind = (typeof FLOW_SYMBOL_KINDS)[number];
+export type TerminalKind = "start" | "end";
+export type InputOutputKind = "input" | "output" | "input-output";
 
 export type FlowDirection = "TD" | "TB" | "BT" | "LR" | "RL";
 
 export type FlowNode = {
   id: string;
-  role: FlowNodeRole;
+  symbol: FlowSymbolKind;
   label: string;
+  terminal?: TerminalKind;
+  io?: InputOutputKind;
   description?: string;
 };
 

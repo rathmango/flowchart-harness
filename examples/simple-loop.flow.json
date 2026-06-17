@@ -3,17 +3,17 @@
   "title": "Simple Fuel Loop",
   "direction": "TD",
   "nodes": [
-    { "id": "start", "role": "start", "label": "시작" },
-    { "id": "prepare", "role": "prepare", "label": "변수와 상수 초기값 설정\nfuel = 0\nis_on = false" },
-    { "id": "wait_input", "role": "input", "label": "사용자 입력을 기다림" },
-    { "id": "ignite", "role": "process", "label": "점화를 True로 만들고\nfuel 값을 더한다" },
-    { "id": "progress", "role": "process", "label": "진행 정도를 연료량만큼 더한다" },
-    { "id": "has_note", "role": "decision", "label": "현재 진행 위치에\n음표가 있는가?" },
-    { "id": "emit", "role": "output", "label": "소리와 빛을 출력한다" },
-    { "id": "burn", "role": "process", "label": "fuel에서 1을 뺀다" },
-    { "id": "more_input", "role": "decision", "label": "사용자 입력이 있었는가?" },
-    { "id": "turn_off", "role": "process", "label": "점화를 False로 만든다" },
-    { "id": "end", "role": "end", "label": "끝" }
+    { "id": "start", "symbol": "terminal", "terminal": "start", "label": "시작" },
+    { "id": "prepare", "symbol": "preparation", "label": "변수와 상수 초기값 설정\nfuel = 0\nis_on = false" },
+    { "id": "wait_input", "symbol": "input-output", "io": "input", "label": "사용자 입력을 기다림" },
+    { "id": "ignite", "symbol": "process", "label": "점화를 True로 만들고\nfuel 값을 더한다" },
+    { "id": "progress", "symbol": "process", "label": "진행 정도를 연료량만큼 더한다" },
+    { "id": "has_note", "symbol": "decision", "label": "현재 진행 위치에\n음표가 있는가?" },
+    { "id": "emit", "symbol": "input-output", "io": "output", "label": "소리와 빛을 출력한다" },
+    { "id": "burn", "symbol": "process", "label": "fuel에서 1을 뺀다" },
+    { "id": "more_input", "symbol": "decision", "label": "사용자 입력이 있었는가?" },
+    { "id": "turn_off", "symbol": "process", "label": "점화를 False로 만든다" },
+    { "id": "end", "symbol": "terminal", "terminal": "end", "label": "끝" }
   ],
   "edges": [
     { "from": "start", "to": "prepare" },

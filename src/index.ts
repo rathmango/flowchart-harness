@@ -3,13 +3,15 @@ export type {
   FlowEdge,
   FlowGroup,
   FlowNode,
-  FlowNodeRole,
+  FlowSymbolKind,
+  InputOutputKind,
   FlowchartSpec,
   RenderMermaidOptions,
+  TerminalKind,
   ValidationIssue,
   ValidationOptions,
   ValidationResult,
 } from "./types.js";
-export { FLOW_NODE_ROLES } from "./types.js";
+export { FLOW_SYMBOL_KINDS } from "./types.js";
 export { renderMermaid } from "./renderMermaid.js";
 export { validateFlowchart } from "./validate.js";

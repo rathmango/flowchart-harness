@@ -21,10 +21,10 @@ test("rejects unlabeled decision branches", () => {
     version: "0.1",
     title: "Invalid",
     nodes: [
-      { id: "start", role: "start", label: "Start" },
-      { id: "decide", role: "decision", label: "Continue?" },
-      { id: "end_yes", role: "end", label: "End yes" },
-      { id: "end_no", role: "end", label: "End no" }
+      { id: "start", symbol: "terminal", terminal: "start", label: "Start" },
+      { id: "decide", symbol: "decision", label: "Continue?" },
+      { id: "end_yes", symbol: "terminal", terminal: "end", label: "End yes" },
+      { id: "end_no", symbol: "terminal", terminal: "end", label: "End no" }
     ],
     edges: [
       { from: "start", to: "decide" },

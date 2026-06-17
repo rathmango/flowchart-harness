@@ -1,26 +1,27 @@
 # Flowchart Convention
 
-Flowchart Harness uses a small algorithm-flowchart convention inspired by common educational flowchart tools.
+Flowchart Harness uses a standard-first algorithm flowchart convention based on ISO 5807 / ANSI-style information-processing flowchart symbols.
 
-The author does not write Mermaid directly. The author writes `FlowchartSpec` JSON, and the harness validates semantic roles before rendering Mermaid.
+The author does not write Mermaid directly. The author writes `FlowchartSpec` JSON, and the harness validates standard symbol usage before rendering Mermaid.
 
-| Role | Meaning | Mermaid shape |
+| Symbol | Meaning | Mermaid shape |
 |---|---|---|
-| `start` | Flow begins here | Terminator |
-| `end` | Flow stops here | Terminator |
-| `prepare` | Initial values, constants, preconfigured data | Preparation / hexagon |
-| `input` | User/system input | Input-output parallelogram |
-| `output` | Visual, auditory, textual, or data output | Input-output parallelogram |
+| `terminal` | Beginning or ending point | Terminator |
+| `preparation` | Initial values, constants, preconfigured data | Preparation / hexagon |
+| `input-output` | Data or control input/output | Input-output parallelogram |
 | `process` | Calculation, state mutation, operation | Process rectangle |
 | `decision` | If/else branch | Decision diamond |
-| `loop` | Loop marker or grouped repeated block | Subroutine node or `subgraph` |
+| `predefined-process` | Named routine or subprocess | Double-sided process |
+| `connector` | On-page continuation point | Connector circle |
+
+`groups` are not flowchart symbols. They are a harness-level structure for keeping repeated regions auditable while still rendering to Mermaid `subgraph`.
 
 ## Required Rules
 
-- A spec must have at least one `start` node.
-- A spec must have at least one `end` node.
-- `start` nodes must not have incoming edges.
-- `end` nodes must not have outgoing edges.
+- A spec must have at least one `terminal` node with `terminal: "start"`.
+- A spec must have at least one `terminal` node with `terminal: "end"`.
+- Start terminals must not have incoming edges.
+- End terminals must not have outgoing edges.
 - A `decision` node must have at least two outgoing edges.
 - Every outgoing edge from a `decision` node must have a label.
 - A `decision` should use complementary labels such as `yes/no`, `true/false`, or `예/아니오`.
@@ -30,6 +31,6 @@ The author does not write Mermaid directly. The author writes `FlowchartSpec` JS
 
 ## Design Intent
 
-This project exists to prevent a common LLM failure mode: the model draws a pretty state diagram when the user asked for a structured algorithm flowchart.
+This project exists to prevent a common LLM failure mode: the model draws a pretty state diagram when the user asked for a standard algorithm flowchart.
 
-The harness makes the model commit to semantic roles first. Mermaid is treated as output, not source of truth.
+The harness makes the model commit to standard symbols first. Mermaid is treated as output, not source of truth.

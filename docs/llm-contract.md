@@ -5,13 +5,13 @@ When an LLM is asked to generate a flowchart for this project, it must follow th
 ## Do
 
 1. Produce `FlowchartSpec` JSON first.
-2. Assign exactly one `role` to every node.
-3. Use `prepare` for constants, variables, arrays, predefined patterns, and initial state.
-4. Use `input` for user actions and system inputs.
-5. Use `process` for calculations and state changes.
-6. Use `decision` for every if/else branch.
-7. Label every outgoing decision edge.
-8. Use `output` for visible, audible, textual, haptic, or data output.
+2. Assign exactly one standard `symbol` to every node.
+3. Use `terminal` with `terminal: "start"` or `terminal: "end"` for beginning and ending points.
+4. Use `preparation` for constants, variables, arrays, predefined patterns, and initial state.
+5. Use `input-output` with `io: "input"` or `io: "output"` for input/output.
+6. Use `process` for calculations and state changes.
+7. Use `decision` for every if/else branch.
+8. Label every outgoing decision edge.
 9. Use `groups` for repeated regions such as `while`, `repeat`, or `always`.
 10. Let the harness render Mermaid.
 
@@ -28,7 +28,7 @@ When an LLM is asked to generate a flowchart for this project, it must follow th
 
 ```text
 Create a FlowchartSpec JSON, not Mermaid.
-Use roles: start, end, prepare, input, output, process, decision, loop.
+Use standard symbols: terminal, preparation, input-output, process, decision.
 Every decision must have labeled outgoing edges.
 Use groups for repeated sections.
 The output must validate with flowchart-harness.

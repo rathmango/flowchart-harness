@@ -2,7 +2,7 @@
 
 A semantic harness for LLM-generated algorithm flowcharts.
 
-Flowchart Harness keeps Mermaid as the renderer, but prevents the model from writing Mermaid directly. The model must produce a structured `FlowchartSpec` first. The harness validates semantic roles such as input, output, process, decision, preparation, loop, start, and end, then renders Mermaid.
+Flowchart Harness keeps Mermaid as the renderer, but prevents the model from writing Mermaid directly. The model must produce a structured `FlowchartSpec` first. The harness validates standard flowchart symbols such as terminal, preparation, input-output, process, decision, connector, document, and storage, then renders Mermaid.
 
 ## Why
 
@@ -13,6 +13,12 @@ FlowchartSpec JSON -> semantic validation -> Mermaid output
 ```
 
 Mermaid is output. `FlowchartSpec` is the source of truth.
+
+## Design Basis
+
+This project does not invent flowchart symbols. The default profile is based on ISO 5807-style information-processing flowchart symbols: terminal, preparation, input/output, process, decision, predefined process, connector, document, storage, annotation, and flowline. The new part is the LLM-facing validation harness on top.
+
+See [docs/references.md](docs/references.md) for the reference basis and what is new in this project.
 
 ## Install
 
@@ -44,13 +50,13 @@ node dist/cli.js render examples/bow-score-maze.flow.json
   "title": "Example",
   "direction": "TD",
   "nodes": [
-    { "id": "start", "role": "start", "label": "시작" },
-    { "id": "prepare", "role": "prepare", "label": "변수 초기화" },
-    { "id": "input", "role": "input", "label": "사용자 입력" },
-    { "id": "process", "role": "process", "label": "값 계산" },
-    { "id": "decision", "role": "decision", "label": "조건을 만족하는가?" },
-    { "id": "output", "role": "output", "label": "결과 출력" },
-    { "id": "end", "role": "end", "label": "끝" }
+    { "id": "start", "symbol": "terminal", "terminal": "start", "label": "시작" },
+    { "id": "prepare", "symbol": "preparation", "label": "변수 초기화" },
+    { "id": "input", "symbol": "input-output", "io": "input", "label": "사용자 입력" },
+    { "id": "process", "symbol": "process", "label": "값 계산" },
+    { "id": "decision", "symbol": "decision", "label": "조건을 만족하는가?" },
+    { "id": "output", "symbol": "input-output", "io": "output", "label": "결과 출력" },
+    { "id": "end", "symbol": "terminal", "terminal": "end", "label": "끝" }
   ],
   "edges": [
     { "from": "start", "to": "prepare" },
@@ -64,18 +70,18 @@ node dist/cli.js render examples/bow-score-maze.flow.json
 }
 ```
 
-## Roles
+## Standard Symbols
 
-| Role | Meaning | Rendered as |
+| Symbol | Meaning | Rendered as |
 |---|---|---|
-| `start` | Start | Terminator |
-| `end` | End | Terminator |
-| `prepare` | Initialization, constants, predefined data | Preparation / hexagon |
-| `input` | Input | Parallelogram |
-| `output` | Output | Parallelogram |
+| `terminal` | Start or end | Terminator |
+| `preparation` | Initialization, constants, predefined data | Preparation / hexagon |
+| `input-output` | Input or output | Parallelogram |
 | `process` | Calculation or state change | Rectangle |
 | `decision` | If/else branch | Diamond |
-| `loop` | Repeated block marker | Subroutine or grouped subgraph |
+| `predefined-process` | Subroutine or named process | Double-sided process |
+
+Loop regions are represented with harness-level `groups`; they are not treated as a separate flowchart symbol.
 
 ## JSON Schema
 

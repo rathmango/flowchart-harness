@@ -1,15 +1,20 @@
-import { FlowEdge, FlowGroup, FlowNode, FlowNodeRole, FlowchartSpec, RenderMermaidOptions } from "./types.js";
+import { FlowEdge, FlowGroup, FlowNode, FlowSymbolKind, FlowchartSpec, RenderMermaidOptions } from "./types.js";
 import { validateFlowchart } from "./validate.js";
 
-const ROLE_CLASS: Record<FlowNodeRole, string> = {
-  start: "terminal",
-  end: "terminal",
-  prepare: "prepare",
-  input: "io",
-  output: "io",
+const SYMBOL_CLASS: Record<FlowSymbolKind, string> = {
+  terminal: "terminal",
+  preparation: "preparation",
+  "input-output": "io",
   process: "process",
   decision: "decision",
-  loop: "loopNode",
+  "predefined-process": "predefinedProcess",
+  connector: "connector",
+  "off-page-connector": "connector",
+  document: "document",
+  "manual-input": "manualInput",
+  "manual-operation": "manualOperation",
+  "data-storage": "dataStorage",
+  annotation: "annotation",
 };
 
 export function renderMermaid(spec: FlowchartSpec, options: RenderMermaidOptions = {}) {
@@ -50,7 +55,7 @@ export function renderMermaid(spec: FlowchartSpec, options: RenderMermaidOptions
     lines.push(...styleLines());
     lines.push("");
     for (const node of spec.nodes) {
-      lines.push(`  class ${node.id} ${ROLE_CLASS[node.role]};`);
+      lines.push(`  class ${node.id} ${SYMBOL_CLASS[node.symbol]};`);
     }
     for (const group of spec.groups ?? []) {
       lines.push(`  style ${group.id} fill:#dcfce7,stroke:#22c55e,stroke-width:2px,color:#0f172a;`);
@@ -81,19 +86,19 @@ function renderNode(node: FlowNode, indent: number) {
   const pad = " ".repeat(indent);
   const label = escapeLabel(node.label);
 
-  switch (node.role) {
-    case "start":
-    case "end":
+  switch (node.symbol) {
+    case "terminal":
       return `${pad}${node.id}(["${label}"])`;
-    case "prepare":
+    case "preparation":
       return `${pad}${node.id}{{"${label}"}}`;
-    case "input":
-    case "output":
+    case "input-output":
       return `${pad}${node.id}[/"${label}"/]`;
     case "decision":
       return `${pad}${node.id}{"${label}"}`;
-    case "loop":
+    case "predefined-process":
       return `${pad}${node.id}[["${label}"]]`;
+    case "connector":
+      return `${pad}${node.id}(("${label}"))`;
     case "process":
     default:
       return `${pad}${node.id}["${label}"]`;
@@ -124,10 +129,16 @@ function escapeEdgeLabel(label: string) {
 function styleLines() {
   return [
     "  classDef terminal fill:#ffffff,stroke:#64748b,stroke-width:3px,color:#111827,font-weight:bold;",
-    "  classDef prepare fill:#f8fafc,stroke:#64748b,stroke-width:3px,color:#111827,font-weight:bold;",
+    "  classDef preparation fill:#f8fafc,stroke:#64748b,stroke-width:3px,color:#111827,font-weight:bold;",
     "  classDef io fill:#eef6ff,stroke:#2563eb,stroke-width:3px,color:#0f172a,font-weight:bold;",
     "  classDef process fill:#ffffff,stroke:#737373,stroke-width:3px,color:#111827;",
     "  classDef decision fill:#fff8e6,stroke:#b7791f,stroke-width:3px,color:#111827,font-weight:bold;",
-    "  classDef loopNode fill:#dcfce7,stroke:#22c55e,stroke-width:3px,color:#0f172a,font-weight:bold;",
+    "  classDef predefinedProcess fill:#f5f3ff,stroke:#7c3aed,stroke-width:3px,color:#111827;",
+    "  classDef connector fill:#ffffff,stroke:#64748b,stroke-width:3px,color:#111827;",
+    "  classDef document fill:#fff7ed,stroke:#c2410c,stroke-width:3px,color:#111827;",
+    "  classDef manualInput fill:#ecfeff,stroke:#0891b2,stroke-width:3px,color:#111827;",
+    "  classDef manualOperation fill:#f7fee7,stroke:#65a30d,stroke-width:3px,color:#111827;",
+    "  classDef dataStorage fill:#f1f5f9,stroke:#475569,stroke-width:3px,color:#111827;",
+    "  classDef annotation fill:#fafafa,stroke:#a3a3a3,stroke-width:2px,color:#111827;",
   ];
 }
