@@ -5,6 +5,19 @@
   "type": "module",
   "license": "MIT",
   "author": "",
+  "keywords": [
+    "flowchart",
+    "mermaid",
+    "codex",
+    "llm",
+    "agent",
+    "harness",
+    "algorithm"
+  ],
+  "homepage": "https://github.com/rathmango/flowchart-harness#readme",
+  "bugs": {
+    "url": "https://github.com/rathmango/flowchart-harness/issues"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/rathmango/flowchart-harness.git"

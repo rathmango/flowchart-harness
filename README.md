@@ -52,7 +52,7 @@ This package is the deterministic engine. The agent-facing harness lives in:
 codex-skill/flowchart-harness/
 ```
 
-For Codex integration details, see [docs/codex.md](docs/codex.md). For the enforcement layers, see [docs/enforcement-model.md](docs/enforcement-model.md). For downstream `AGENTS.md` policy, see [docs/agents-template.md](docs/agents-template.md). For CI usage, see [docs/ci.md](docs/ci.md). For planned work, see [docs/roadmap.md](docs/roadmap.md).
+For Codex integration details, see [docs/codex.md](docs/codex.md). For the enforcement layers, see [docs/enforcement-model.md](docs/enforcement-model.md). For downstream `AGENTS.md` policy, see [docs/agents-template.md](docs/agents-template.md). For CI usage, see [docs/ci.md](docs/ci.md). For publishing, see [docs/publishing.md](docs/publishing.md). For planned work, see [docs/roadmap.md](docs/roadmap.md).
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) before changing validation or rendering behavior.
 
