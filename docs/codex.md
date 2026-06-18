@@ -2,6 +2,8 @@
 
 Flowchart Harness becomes a real agent harness when the deterministic engine is paired with a Codex Skill.
 
+For the full enforcement model, see [enforcement-model.md](enforcement-model.md).
+
 ## Skill Install Shape
 
 This repository ships a skill at:
