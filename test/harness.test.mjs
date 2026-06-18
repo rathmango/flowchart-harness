@@ -1,7 +1,11 @@
 import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
+import { fileURLToPath } from "node:url";
 import { renderMermaid, validateFlowchart } from "../dist/index.js";
+
+const repoRoot = fileURLToPath(new URL("..", import.meta.url));
 
 test("validates and renders Bow Score Maze", async () => {
   const spec = JSON.parse(await readFile(new URL("../examples/bow-score-maze.flow.json", import.meta.url), "utf8"));
@@ -93,4 +97,25 @@ test("renders Mermaid-safe ids for reserved source ids", () => {
   assert.match(mermaid, /node_end\(\["End"\]\)/);
   assert.match(mermaid, /start --> node_end/);
   assert.doesNotMatch(mermaid, /^\s+end\(\[/m);
+});
+
+test("CLI validates a directory of FlowchartSpec files", () => {
+  const result = spawnSync(process.execPath, ["dist/cli.js", "validate", "examples"], {
+    cwd: repoRoot,
+    encoding: "utf8"
+  });
+
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(result.stdout, /examples\/bow-score-maze\.flow\.json: FlowchartSpec is valid\./);
+  assert.match(result.stdout, /examples\/simple-loop\.flow\.json: FlowchartSpec is valid\./);
+});
+
+test("CLI rejects render with multiple targets", () => {
+  const result = spawnSync(process.execPath, ["dist/cli.js", "render", "examples", "examples/simple-loop.flow.json"], {
+    cwd: repoRoot,
+    encoding: "utf8"
+  });
+
+  assert.notEqual(result.status, 0);
+  assert.match(result.stderr, /render expects exactly one FlowchartSpec file/);
 });

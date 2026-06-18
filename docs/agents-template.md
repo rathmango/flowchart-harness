@@ -13,6 +13,7 @@ When creating or modifying algorithm flowcharts:
 - Every `input-output` node must set `io`.
 - Validate the spec before rendering:
   - `pnpm exec flowchart-harness validate path/to/chart.flow.json`
+  - `pnpm exec flowchart-harness validate path/to/flowchart-directory`
   - or `npx flowchart-harness validate path/to/chart.flow.json`
 - If validation fails, repair the FlowchartSpec JSON and validate again.
 - Render Mermaid only after validation passes:

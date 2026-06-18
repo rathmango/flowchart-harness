@@ -31,6 +31,7 @@ pnpm build
 
 ```bash
 pnpm exec flowchart-harness validate examples/bow-score-maze.flow.json
+pnpm exec flowchart-harness validate examples
 pnpm exec flowchart-harness render examples/bow-score-maze.flow.json
 ```
 
@@ -39,6 +40,7 @@ During local development:
 ```bash
 pnpm build
 node dist/cli.js validate examples/bow-score-maze.flow.json
+node dist/cli.js validate examples
 node dist/cli.js render examples/bow-score-maze.flow.json
 ```
 

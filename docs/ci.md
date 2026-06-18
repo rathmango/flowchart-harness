@@ -10,6 +10,12 @@ pnpm test
 pnpm validate:examples
 ```
 
-`validate:examples` builds the CLI and validates every `examples/*.flow.json` file.
+`validate:examples` builds the CLI and validates every `.flow.json` file under `examples/`.
 
 In downstream repositories, run the same validation against committed `.flow.json` files before rendering Mermaid for documentation.
+
+For example:
+
+```bash
+pnpm exec flowchart-harness validate docs
+```

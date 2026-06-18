@@ -23,6 +23,7 @@ If the package is installed in the current repo:
 
 ```bash
 pnpm exec flowchart-harness validate path/to/chart.flow.json
+pnpm exec flowchart-harness validate path/to/flowchart-directory
 pnpm exec flowchart-harness render path/to/chart.flow.json
 ```
 
@@ -31,6 +32,7 @@ If working from this repository during development:
 ```bash
 pnpm build
 node dist/cli.js validate path/to/chart.flow.json
+node dist/cli.js validate path/to/flowchart-directory
 node dist/cli.js render path/to/chart.flow.json
 ```
 
